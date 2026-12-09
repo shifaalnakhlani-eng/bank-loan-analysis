@@ -2,13 +2,13 @@
 Add-Type -AssemblyName System.Drawing
 [Threading.Thread]::CurrentThread.CurrentCulture = [Globalization.CultureInfo]::GetCultureInfo('en-US')
 $root = Split-Path $PSScriptRoot -Parent
-$navy = '#102B43'
-$ink = '#18334B'
-$muted = '#547085'
-$teal = '#087E80'
+$navy = '#1A2634'
+$ink = '#252C34'
+$muted = '#535C65'
+$teal = '#365F81'
 $blue = '#255ECC'
 $coral = '#B74B40'
-$paper = '#EDF4F8'
+$paper = '#F3F5F7'
 $brushes = @{}
 $fonts = @{}
 
@@ -39,17 +39,17 @@ function Canvas($section, $title, $subtitle, $note) {
     $script:g = [Drawing.Graphics]::FromImage($bitmap)
     $g.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::AntiAlias
     $g.TextRenderingHint = [Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-    Box 0 0 1500 850 $paper
-    Box 0 0 1500 184 $navy
-    Box 52 32 26 3 '#72D1CB'
-    Label 'LENDINGCLUB  /  US CONSUMER CREDIT  /  2007–2011' 86 23 16 '#B4E2E4' -Bold
-    Label $section 1260 25 17 '#FFFFFF' -Bold
-    Label $title 48 49 54 '#FFFFFF' -Bold
-    Label $subtitle 54 123 22 '#CFDFEC'
+    Box 0 0 1500 850 '#FFFFFF'
+    Label 'LendingClub portfolio  /  2007 to 2011' 52 26 17 $muted
+    Label $section 1260 28 17 $muted -Bold
+    Label $title 50 59 52 $navy -Bold
+    Label $subtitle 53 128 21 $muted
+    Line 53 172 1448 172 '#BBC6D0'
+    Line 53 798 1448 798 '#BBC6D0'
     Label $note 53 812 15 $muted
 }
 function Panel($x, $y, $width, $height, $title) {
-    Box $x $y $width $height '#FFFFFF'
+    Line $x $y ($x+$width) $y '#C2CCD6'
     Label $title ($x+22) ($y+14) 23 $ink -Bold
 }
 function Save($name) {
@@ -98,8 +98,8 @@ foreach ($key in $labels.Keys) {
 }
 $headers = @('Outcome','Loans','Share','Funded','Repayments','Avg. interest','Avg. DTI')
 $cols = @(84,345,486,635,845,1060,1263)
-Box 74 453 1352 31 $navy
-for ($i=0; $i -lt $cols.Count; $i++) { Label $headers[$i] $cols[$i] 457 17 '#FFFFFF' -Bold }
+Box 74 453 1352 31 '#DFE7EF'
+for ($i=0; $i -lt $cols.Count; $i++) { Label $headers[$i] $cols[$i] 457 17 $navy -Bold }
 $y = 489
 foreach ($key in $labels.Keys) {
     $row = $outcomes | Where-Object outcome -EQ $key
@@ -162,8 +162,8 @@ Canvas 'DETAILS' 'Loan-level records' "$latest origination cohort  |  12 loans s
 Panel 52 209 1396 571 'Latest cohort preview'
 $headers = @('Loan ID', 'State', 'Purpose', 'Grade', 'Term', 'Funded', 'Repaid', 'Interest', 'DTI', 'Outcome')
 $cols = @(84,208,284,534,616,725,858,1001,1135,1273)
-Box 74 260 1352 36 $navy
-for ($i=0; $i -lt $cols.Count; $i++) { Label $headers[$i] $cols[$i] 266 17 '#FFFFFF' -Bold }
+Box 74 260 1352 36 '#DFE7EF'
+for ($i=0; $i -lt $cols.Count; $i++) { Label $headers[$i] $cols[$i] 266 17 $navy -Bold }
 $recent = $loans | Where-Object issue_month -EQ $end.issue_month |
     Sort-Object { [long]$_.loan_id } -Descending | Select-Object -First 12
 $y = 301
